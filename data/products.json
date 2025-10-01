@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nombre": "Camiseta Oversize Negra",
+    "precio": 89999,
+    "descripcion": "Camiseta urbana negra, estilo oversize.",
+    "imagen": "https://t3.ftcdn.net/jpg/10/36/82/94/360_F_1036829404_krHMKJvAXfer2ToGFGL2mgpYNRyehOkD.jpg",
+    "categoria": "camisetas"
+  },
+  {
+    "id": 2,
+    "nombre": "Jeans Baggy",
+    "precio": 129999,
+    "descripcion": "Jeans baggy azul, corte moderno.",
+    "imagen": "https://ss540.liverpool.com.mx/xl/1173797591.jpg",
+    "categoria": "jeans"
+  },
+  {
+    "id": 3,
+    "nombre": "Chaqueta Rompevientos",
+    "precio": 149999,
+    "descripcion": "Chaqueta rompevientos ligera y resistente.",
+    "imagen": "https://m.media-amazon.com/images/I/51+z8yuNhCL._UY1000_.jpg",
+    "categoria": "chaquetas"
+  }
+]

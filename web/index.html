@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página Web</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: #f5f5f5;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        h1, nav ul li a {
+            font-family: 'Bebas Neue', 'Oswald', 'Anton', Arial, sans-serif;
+            letter-spacing: 2px;
+        }
+        #login-container h1 {
+            font-size: 2em;
+            color: #00ffd0;
+            text-shadow: 2px 2px 8px #222;
+        }
+        #tienda h1 {
+            font-size: 4em;
+            color: #00ffd0;
+            text-shadow: 2px 2px 12px #222;
+            margin-bottom: 10px;
+        }
+        nav ul {
+            background: #181818;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #111;
+        }
+        nav ul li a {
+            color: #00ffd0;
+            font-size: 1.3em;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+        nav ul li a:hover {
+            background: #00ffd0;
+            color: #181818;
+        }
+        #login-container, #tienda {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(30,30,30,0.95);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px #111;
+            padding: 32px 24px;
+        }
+        #login-form input, #login-form button {
+            display: block;
+            width: 90%;
+            margin: 12px auto;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1.1em;
+        }
+        #login-form input {
+            background: #222;
+            color: #fff;
+            border: 1px solid #00ffd0;
+        }
+        #login-form button {
+            background: #00ffd0;
+            color: #181818;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #login-form button:hover {
+            background: #00bfae;
+        }
+        .productos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .producto {
+            background: #232526;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px #111;
+            padding: 18px 16px;
+            width: 220px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #00ffd0;
+        }
+        .producto:hover {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 8px 24px #00ffd0;
+            border-color: #00bfae;
+        }
+        .producto img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px #111;
+        }
+        .producto h2 {
+            font-size: 1.2em;
+            color: #00ffd0;
+            margin: 8px 0 4px 0;
+        }
+        .producto p {
+            font-size: 1.1em;
+            color: #fff;
+            margin: 4px 0 10px 0;
+        }
+        .producto button {
+            background: #00ffd0;
+            color: #181818;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .producto button:hover {
+            background: #00bfae;
+        }
+        .carrito {
+            background: #181818;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px #111;
+            padding: 18px 16px;
+            margin-top: 40px;
+        }
+        .carrito h2 {
+            color: #00ffd0;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .carrito ul {
+            color: #fff;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+        .carrito button {
+            background: #00ffd0;
+            color: #181818;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .carrito button:hover {
+            background: #00bfae;
+        }
+        @media (max-width: 700px) {
+            #tienda h1 { font-size: 2.2em; }
+            .productos { gap: 16px; }
+            .producto { width: 98vw; max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="login-container">
+        <h1>Iniciar Sesión</h1>
+        <form id="login-form" onsubmit="return login(event)">
+            <input type="text" id="usuario" placeholder="Usuario" required />
+            <input type="password" id="clave" placeholder="Contraseña" required />
+            <button type="submit">Entrar</button>
+            <p id="login-error" style="color:red;display:none;">Usuario o contraseña incorrectos</p>
+        </form>
+    </div>
+    <div id="tienda" style="display:none;">
+        <nav>
+            <ul style="display:flex;gap:20px;list-style:none;padding:10px 0;margin:0;justify-content:center;background:#eee;">
+                <li><a href="#" style="text-decoration:none;color:#333;">Inicio</a></li>
+                <li><a href="#" style="text-decoration:none;color:#333;">Categorías</a></li>
+                <li><a href="#" style="text-decoration:none;color:#333;">Contacto</a></li>
+            </ul>
+        </nav>
+        <h1>URBAN HUSH</h1>
+        <div id="categorias" style="margin: 30px 0 10px 0; display: flex; justify-content: center; gap: 40px;">
+            <button onclick="filtrarCategoria('camisetas')" style="background:#00ffd0;color:#181818;font-family:'Bebas Neue',Arial,sans-serif;font-size:1.3em;padding:12px 32px;border:none;border-radius:10px;cursor:pointer;box-shadow:0 2px 8px #111;">Camisetas</button>
+            <button onclick="filtrarCategoria('jeans')" style="background:#00ffd0;color:#181818;font-family:'Bebas Neue',Arial,sans-serif;font-size:1.3em;padding:12px 32px;border:none;border-radius:10px;cursor:pointer;box-shadow:0 2px 8px #111;">Jeans</button>
+            <button onclick="filtrarCategoria('chaquetas')" style="background:#00ffd0;color:#181818;font-family:'Bebas Neue',Arial,sans-serif;font-size:1.3em;padding:12px 32px;border:none;border-radius:10px;cursor:pointer;box-shadow:0 2px 8px #111;">Chaquetas</button>
+        </div>
+        <div style="width:100%;display:flex;justify-content:center;margin-bottom:30px;">
+            <img id="imagen-tipografia" src="https://img.freepik.com/vector-premium/vector-premium-tipografia-diseno-camisa-ropa-urbana_384468-863.jpg" alt="Urban Typography" style="max-width:400px;width:100%;border-radius:12px;box-shadow:0 2px 12px #111;">
+        </div>
+        <div class="productos">
+            <div class="producto">
+                <img src="https://t3.ftcdn.net/jpg/10/36/82/94/360_F_1036829404_krHMKJvAXfer2ToGFGL2mgpYNRyehOkD.jpg" alt="Remera" />
+                <h2>Camiseta Oversize Negra</h2>
+                <p>$89.999</p>
+                <button onclick="agregarAlCarrito('Camiseta Oversize Negra', 3500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://i.pinimg.com/736x/ea/6d/29/ea6d291f0a3f42bc8a84ec52a5ce5a8a.jpg" alt="Remera Azul" />
+                <h2>Camiseta Oversize Azul</h2>
+                <p>$89.999</p>
+                <button onclick="agregarAlCarrito('Camiseta Oversize Azul', 3500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://img.freepik.com/fotos-premium/camiseta-blanco-plantilla-marron-vista-delantera-trasera-maqueta-manga-corta_1008660-2835.jpg" alt="Remera Marrón" />
+                <h2>Camiseta Oversize Marrón</h2>
+                <p>$89.999</p>
+                <button onclick="agregarAlCarrito('Camiseta Oversize Marrón', 3500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://ss540.liverpool.com.mx/xl/1173797591.jpg" alt="Pantalón" />
+                <h2>Jeans Baggy</h2>
+                <p>$129.999</p>
+                <button onclick="agregarAlCarrito('Jeans Baggy', 6500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://image.hm.com/assets/hm/04/64/04643ebc926a3bb5718d7ffaae46ce3fd4f37de4.jpg?imwidth=768" alt="Jeans Baggy Nuevo" />
+                <h2>Jeans Baggy</h2>
+                <p>$129.999</p>
+                <button onclick="agregarAlCarrito('Jeans Baggy', 6500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://image.hm.com/assets/hm/96/e7/96e71103f569f866023c11ce8040617511c3e899.jpg?imwidth=1260" alt="Jeans Baggy Nuevo 2" />
+                <h2>Jeans Baggy</h2>
+                <p>$129.999</p>
+                <button onclick="agregarAlCarrito('Jeans Baggy', 6500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://m.media-amazon.com/images/I/51+z8yuNhCL._UY1000_.jpg" alt="Campera" />
+                <h2>Chaqueta Rompevientos</h2>
+                <p>$149.999</p>
+                <button onclick="agregarAlCarrito('Chaqueta Rompevientos', 12000)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://img.kwcdn.com/product/fancy/a7846e08-31b6-4691-9c1f-6a93654be5a2.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp" alt="Chaqueta Urbana" />
+                <h2>Chaqueta Rompevientos</h2>
+                <p>$149.999</p>
+                <button onclick="agregarAlCarrito('Chaqueta Rompevientos', 12000)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://img.kwcdn.com/product/fancy/2f0e9dfe-1958-420b-85d1-0454addf96c1.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp" alt="Chaqueta Urbana 2" />
+                <h2>Chaqueta Rompevientos</h2>
+                <p>$149.999</p>
+                <button onclick="agregarAlCarrito('Chaqueta Rompevientos', 12000)">Agregar al carrito</button>
+            </div>
+        </div>
+        <div class="carrito">
+            <h2>Carrito de compras</h2>
+            <ul id="lista-carrito"></ul>
+            <p id="total">Total: $0</p>
+            <button onclick="vaciarCarrito()">Vaciar carrito</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+    // Filtrado de categorías (agrega clases a cada producto para filtrar)
+    function filtrarCategoria(cat) {
+        const productos = document.querySelectorAll('.producto');
+        const imagenTipografia = document.getElementById('imagen-tipografia');
+        productos.forEach(p => {
+            // Mostrar todos los productos si no hay categoría seleccionada
+            if (cat === '') {
+                p.style.display = 'block';
+            } else {
+                p.style.display = 'none';
+                if (cat === 'camisetas' && p.querySelector('h2').textContent.toLowerCase().includes('camiseta')) {
+                    p.style.display = 'block';
+                }
+                if (cat === 'jeans' && p.querySelector('h2').textContent.toLowerCase().includes('jeans')) {
+                    p.style.display = 'block';
+                }
+                if (cat === 'chaquetas' && p.querySelector('h2').textContent.toLowerCase().includes('chaqueta')) {
+                    p.style.display = 'block';
+                }
+            }
+        });
+        // Mostrar imagen solo en el menú principal
+        if (cat === '') {
+            imagenTipografia.style.display = 'block';
+        } else {
+            imagenTipografia.style.display = 'none';
+        }
+    }
+    // Al cargar, muestra todos los productos y la imagen
+    filtrarCategoria('');
+    </script>
+</body>
+</html>
